@@ -1,0 +1,30 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: pg
+  namespace: devops
+spec:
+  instances: 3
+
+  storage:
+    size: 2Gi
+
+  postgresql:
+    synchronous:
+      method: any
+      number: 1
+
+  bootstrap:
+    initdb:
+      database: app
+      owner: app
+
+  resources:
+    requests: {cpu: 100m, memory: 256Mi}
+    limits: {memory: 512Mi}
+
+  plugins:
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        barmanObjectName: s3-store

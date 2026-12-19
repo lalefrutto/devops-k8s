@@ -1,0 +1,12 @@
+# use kubectl create, not apply (generateName)
+apiVersion: postgresql.cnpg.io/v1
+kind: Backup
+metadata:
+  generateName: pg-manual-
+  namespace: devops
+spec:
+  cluster:
+    name: pg
+  method: plugin
+  pluginConfiguration:
+    name: barman-cloud.cloudnative-pg.io
