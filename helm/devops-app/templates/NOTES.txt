@@ -1,0 +1,7 @@
+devops-app установлен.
+  api:    {{ .Values.api.replicaCount }} реплик(и)
+  worker: {{ .Values.worker.replicaCount }} реплик(и)
+
+Проверить:
+  kubectl -n {{ .Release.Namespace }} get pods -l app.kubernetes.io/instance={{ .Release.Name }}
+  curl http://<IP ноды>/health

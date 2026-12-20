@@ -1,0 +1,34 @@
+image:
+  repository: devops-app
+  tag: "1.1"
+  pullPolicy: IfNotPresent  # образ загружен в k3s через ctr images import
+
+api:
+  replicaCount: 3
+  port: 8000
+  resources:
+    requests: {cpu: 50m, memory: 128Mi}
+    limits: {memory: 384Mi}
+
+worker:
+  replicaCount: 2
+  concurrency: 4
+  resources:
+    requests: {cpu: 50m, memory: 128Mi}
+    limits: {memory: 384Mi}
+
+redis:
+  image: redis:7-alpine
+
+# секрет, который CNPG создаёт для владельца базы
+database:
+  secretName: pg-app
+  uriKey: uri
+
+ingress:
+  enabled: true
+  className: traefik
+  host: ""
+
+otel:
+  enabled: false
